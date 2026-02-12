@@ -4,7 +4,7 @@ This guide covers setting up, running, and verifying the Sherwood trading engine
 
 ## Prerequisites
 
-- **Go 1.21+**: [Download Go](https://go.dev/dl/)
+*   **Go 1.21+**: [Download Go](https://go.dev/dl/)
 
 ## Installation
 

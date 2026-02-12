@@ -4,7 +4,7 @@ This document tracks future feature ideas and enhancements that are not currentl
 
 Features are ordered by complexity from least to most complex.
 
----
+***
 
 ## 1. Frontend Implementation
 
@@ -15,12 +15,12 @@ Build the React-based web dashboard for Sherwood as specified in DESIGN.md.
 
 **Implementation Requirements:**
 
-1. **Scaffolding:** Initialize Vite + React + TypeScript project
-2. **Core Pages:** Dashboard, Strategies, Backtesting, Orders, Settings
-3. **API Integration:** axios client with react-query for data fetching
-4. **State Management:** Redux for global state, React Query for server state
-5. **Visualization:** Recharts for equity curves and performance metrics
-6. **Responsive Design:** Material-UI components, mobile-friendly, dark mode
+1.  **Scaffolding:** Initialize Vite + React + TypeScript project
+2.  **Core Pages:** Dashboard, Strategies, Backtesting, Orders, Settings
+3.  **API Integration:** axios client with react-query for data fetching
+4.  **State Management:** Redux for global state, React Query for server state
+5.  **Visualization:** Recharts for equity curves and performance metrics
+6.  **Responsive Design:** Material-UI components, mobile-friendly, dark mode
 
 **Directory Structure:**
 
@@ -34,7 +34,7 @@ frontend/
 │   └── store/       # Redux
 ```
 
----
+***
 
 ## 2. Hot-Swapping Strategies
 
@@ -48,20 +48,20 @@ Strategies are loaded once at startup from `ENABLED_STRATEGIES` environment vari
 
 **Implementation Requirements:**
 
-1. **API Endpoints:** `POST /api/v1/strategies/{name}/enable` and `/disable`
-2. **Thread-Safe Registry:** Add Enable/Disable methods with mutex protection
-3. **Engine Coordination:** Check if strategy enabled before processing
-4. **Position Management:** Decide what happens to positions when strategy disabled
-5. **State Persistence:** Store enabled/disabled state in database
-6. **Frontend Integration:** Toggle switches in strategy list UI
+1.  **API Endpoints:** `POST /api/v1/strategies/{name}/enable` and `/disable`
+2.  **Thread-Safe Registry:** Add Enable/Disable methods with mutex protection
+3.  **Engine Coordination:** Check if strategy enabled before processing
+4.  **Position Management:** Decide what happens to positions when strategy disabled
+5.  **State Persistence:** Store enabled/disabled state in database
+6.  **Frontend Integration:** Toggle switches in strategy list UI
 
 **Edge Cases:**
 
-- Disabling strategy during trade execution
-- Multiple concurrent enable/disable requests
-- Restart behavior with partially enabled strategies
+*   Disabling strategy during trade execution
+*   Multiple concurrent enable/disable requests
+*   Restart behavior with partially enabled strategies
 
----
+***
 
 ## 3. Deployment Configuration (Docker)
 
@@ -72,21 +72,21 @@ Create Dockerfiles and docker-compose configuration to containerize the applicat
 
 **Implementation Requirements:**
 
-1. **Backend Dockerfile:** Multi-stage build (golang builder + alpine runtime)
-2. **Frontend Dockerfile:** Build React app with Vite, serve with nginx
-3. **docker-compose.yml:** Services for backend, frontend, database with health checks
-4. **Deployment Directory:** `deployments/docker/` and `deployments/k8s/` (optional)
-5. **Documentation:** Update README with Docker usage instructions
+1.  **Backend Dockerfile:** Multi-stage build (golang builder + alpine runtime)
+2.  **Frontend Dockerfile:** Build React app with Vite, serve with nginx
+3.  **docker-compose.yml:** Services for backend, frontend, database with health checks
+4.  **Deployment Directory:** `deployments/docker/` and `deployments/k8s/` (optional)
+5.  **Documentation:** Update README with Docker usage instructions
 
 **Files to Create:**
 
-- `backend/Dockerfile`
-- `frontend/Dockerfile`
-- `docker-compose.yml`
-- `docker-compose.dev.yml`
-- `.dockerignore`
+*   `backend/Dockerfile`
+*   `frontend/Dockerfile`
+*   `docker-compose.yml`
+*   `docker-compose.dev.yml`
+*   `.dockerignore`
 
----
+***
 
 ## 4. Benchmark Tests for Performance Monitoring
 
@@ -100,18 +100,18 @@ No benchmark tests exist. Manual performance testing only.
 
 **Implementation Requirements:**
 
-1. **Backtest Engine Benchmarks:** Test with various data set sizes (1 month, 1 year, 5 years)
-2. **Order Placement Throughput:** Measure orders/second capacity
-3. **Data Provider Latency:** Benchmark historical data fetching
-4. **API Response Times:** Benchmark common endpoints
-5. **CI Integration:** Track benchmark results over time
+1.  **Backtest Engine Benchmarks:** Test with various data set sizes (1 month, 1 year, 5 years)
+2.  **Order Placement Throughput:** Measure orders/second capacity
+3.  **Data Provider Latency:** Benchmark historical data fetching
+4.  **API Response Times:** Benchmark common endpoints
+5.  **CI Integration:** Track benchmark results over time
 
 **Files to Create:**
 
-- `backend/backtesting/engine_bench_test.go`
-- `backend/execution/order_manager_bench_test.go`
-- `backend/data/providers/yahoo_bench_test.go`
-- `backend/api/handlers_bench_test.go`
+*   `backend/backtesting/engine_bench_test.go`
+*   `backend/execution/order_manager_bench_test.go`
+*   `backend/data/providers/yahoo_bench_test.go`
+*   `backend/api/handlers_bench_test.go`
 
 **Example:**
 
@@ -128,7 +128,7 @@ func BenchmarkBacktest_LargeDataset(b *testing.B) {
 }
 ```
 
----
+***
 
 ## 5. Concurrent Operation Tests
 
@@ -142,11 +142,11 @@ No explicit concurrent operation tests. Thread safety assumed but not verified.
 
 **Implementation Requirements:**
 
-1. **Concurrent Order Placement:** 10+ goroutines placing orders simultaneously
-2. **Parallel Backtests:** Multiple backtests running concurrently
-3. **Strategy Hot-Swap During Trading:** Enable/disable strategies while engine running
-4. **Data Provider Concurrent Requests:** Multiple threads fetching data
-5. **Race Detector:** Run tests with `-race` flag in CI
+1.  **Concurrent Order Placement:** 10+ goroutines placing orders simultaneously
+2.  **Parallel Backtests:** Multiple backtests running concurrently
+3.  **Strategy Hot-Swap During Trading:** Enable/disable strategies while engine running
+4.  **Data Provider Concurrent Requests:** Multiple threads fetching data
+5.  **Race Detector:** Run tests with `-race` flag in CI
 
 **Test Strategy:**
 
@@ -171,7 +171,7 @@ func TestConcurrentOrderPlacement(t *testing.T) {
 }
 ```
 
----
+***
 
 ## 6. Edge Case Test Coverage
 
@@ -182,33 +182,33 @@ Expand test coverage for boundary conditions and edge cases in validation, data 
 
 **Missing Edge Cases:**
 
-1. **Input Validation:**
-   - Order with quantity = 0
-   - Negative prices
-   - Symbol with special characters (Unicode, emojis)
-   - Extremely long symbol names (>100 chars)
-   - Future dates in historical data requests
+1.  **Input Validation:**
+    *   Order with quantity = 0
+    *   Negative prices
+    *   Symbol with special characters (Unicode, emojis)
+    *   Extremely long symbol names (>100 chars)
+    *   Future dates in historical data requests
 
-2. **Resource Limits:**
-   - Backtest with 10+ year date range
-   - Order list with 10,000+ orders
-   - Concurrent backtest limit testing
+2.  **Resource Limits:**
+    *   Backtest with 10+ year date range
+    *   Order list with 10,000+ orders
+    *   Concurrent backtest limit testing
 
-3. **Error Recovery:**
-   - Database connection loss during operation
-   - Broker connection timeout
-   - Data provider rate limit hit
-   - Disk full during database write
+3.  **Error Recovery:**
+    *   Database connection loss during operation
+    *   Broker connection timeout
+    *   Data provider rate limit hit
+    *   Disk full during database write
 
-4. **State Management:**
-   - Server restart with pending orders
-   - Partial fill handling
-   - Balance reconciliation after failed trades
+4.  **State Management:**
+    *   Server restart with pending orders
+    *   Partial fill handling
+    *   Balance reconciliation after failed trades
 
 **Implementation:**
 Add table-driven tests for validation edge cases, integration tests for error recovery scenarios.
 
----
+***
 
 ## 7. Property-Based Testing
 
@@ -219,10 +219,10 @@ Implement property-based testing for complex logic using testing frameworks like
 
 **Use Cases:**
 
-1. **Backtest Engine:** Verify account balance never goes negative, equity curve properties
-2. **Order Manager:** Verify order state transitions valid, balance always matches positions
-3. **Risk Manager:** Verify limits always enforced regardless of input
-4. **Technical Indicators:** Verify mathematical properties (SMA always within data range, etc.)
+1.  **Backtest Engine:** Verify account balance never goes negative, equity curve properties
+2.  **Order Manager:** Verify order state transitions valid, balance always matches positions
+3.  **Risk Manager:** Verify limits always enforced regardless of input
+4.  **Technical Indicators:** Verify mathematical properties (SMA always within data range, etc.)
 
 **Example:**
 
@@ -244,7 +244,7 @@ func TestBacktest_BalanceNeverNegative(t *testing.T) {
 }
 ```
 
----
+***
 
 ## 8. Configuration Hot-Reload
 
@@ -255,13 +255,13 @@ Allow updating the application configuration without a full server restart.
 
 **Implementation Requirements:**
 
-1. Add `POST /api/v1/config/reload` endpoint (Admin-only)
-2. Implement `config.Reload()` method to re-read `.env` or config sources
-3. Notify components (Engine, Data Provider) of configuration changes
-4. Handle safe transitions (e.g., don't swap data provider while fetching data)
+1.  Add `POST /api/v1/config/reload` endpoint (Admin-only)
+2.  Implement `config.Reload()` method to re-read `.env` or config sources
+3.  Notify components (Engine, Data Provider) of configuration changes
+4.  Handle safe transitions (e.g., don't swap data provider while fetching data)
 
 **Files to Modify:**
 
-- `backend/config/config.go`
-- `backend/api/handlers.go`
-- `backend/engine/trading_engine.go`
+*   `backend/config/config.go`
+*   `backend/api/handlers.go`
+*   `backend/engine/trading_engine.go`

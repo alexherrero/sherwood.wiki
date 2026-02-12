@@ -1,10 +1,10 @@
-- [Sherwood](Home)
+*   [Sherwood](Home)
 
 ### Setup
 
-- [Backend Setup](Backend-Setup)
+*   [Backend Setup](Backend-Setup)
 
 ### Progress
 
-- [Completed Features](Completed-Features)
-- [Pending Features](Pending-Features)
+*   [Completed Features](Completed-Features)
+*   [Pending Features](Pending-Features)
